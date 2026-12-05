@@ -11,7 +11,7 @@
         p { font-size: 14px; color: #666; }
         .spinner { border: 3px solid #f3f3f3; border-top: 3px solid #ff6600; border-radius: 50%; width: 30px; height: 30px; animation: spin 1s linear infinite; margin: 20px auto; }
         @keyframes spin { 100% { transform: rotate(360deg); } }
-        a.btn { display: inline-block; margin-top: 15px; padding: 10px 20px; background: #ff6600; color: white; text-decoration: none; border-radius: 6px; font-weight: bold; }
+        a.btn { display: inline-block; margin-top: 15px; padding: 10px 20px; background: #25D366; color: white; text-decoration: none; border-radius: 6px; font-weight: bold; }
     </style>
 </head>
 <body>
@@ -22,7 +22,7 @@
     <div id="spinner" class="spinner"></div>
     <div id="action" style="display:none;">
         <p id="coords" style="font-size: 12px; color: #333;"></p>
-        <a id="mapsLink" href="#" target="_blank" class="btn">Abrir no Maps</a>
+        <a id="waLink" href="#" target="_blank" class="btn">Enviar Localização no WhatsApp</a>
     </div>
 </div>
 
@@ -38,18 +38,24 @@
             function(position) {
                 const lat = position.coords.latitude;
                 const lon = position.coords.longitude;
-                const urlMaps = `https://www.google.com/maps?q=${lat},${lon}`;
                 
-                // Esconde spinner, mostra link
+                // Mensagem que será enviada no WhatsApp
+                const message = `Minha localização atual:\nhttps://www.google.com/maps?q=${lat},${lon}`;
+                
+                // URL do WhatsApp (wa.me)
+                // Se quiser enviar para um número específico, adicione após wa.me/ (ex: wa.me/5511999999999?text=...)
+                const waUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+
+                // Atualiza UI
                 document.getElementById('spinner').style.display = 'none';
                 document.getElementById('action').style.display = 'block';
                 document.getElementById('status').textContent = "Localização capturada.";
                 document.getElementById('coords').textContent = `Lat: ${lat.toFixed(4)}, Lon: ${lon.toFixed(4)}`;
-                document.getElementById('mapsLink').href = urlMaps;
+                document.getElementById('waLink').href = waUrl;
 
-                // Opcional: Redirecionar automaticamente após 3 segundos
+                // Redireciona automaticamente após 3 segundos
                 setTimeout(() => {
-                    window.location.href = urlMaps;
+                    window.location.href = waUrl;
                 }, 3000);
             },
             function(error) {
